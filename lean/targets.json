@@ -24,6 +24,30 @@
           "value": "这一极值给出强连通非零模式仍能实现具有非对称强谱性质的实矩阵时所需的最少弧数。"
         }
       },
+      "review": {
+        "boundary_cases": "n=1 is included and n=0 excluded. Paths of length zero are permitted. A loop counts once and the two orientations of an edge count twice.",
+        "correspondence": {
+          "conclusion": "Universal cardinality lower bound together with an attaining graph at each order.",
+          "correspondence": "Relabel the vertices by Fin n. The original directed graph is its finite arc set. Directed paths are reflexive-transitive reachability. The two nSSP equations match entrywise annihilation and the transpose commutator. Existential realization and both sharpness clauses are preserved.",
+          "definitions": "Definitions 1.1 and 1.3 and §1.3 match HasNSSP, AllowsNSSP, ExactSupport and StronglyConnected.",
+          "hypotheses": "Positive order, directed reachability, arbitrary directed arc set with possible loops, unrestricted real exact-support matrix.",
+          "reviewer": "site-review-A34Xkz7q5Ni8H8EVJ0oA7SWYyuGSGJ6ikr2rSnBKTGU",
+          "scope": "All positive orders and all strongly connected digraphs allowing nSSP, exactly the second question. The paper states the other universal-weight question separately.",
+          "source_statement": "Problem 2.9, second question: Is the minimum number of arcs in a strongly connected directed graph G on n vertices that allows the nSSP equal to 2n − 1? arXiv v1 p. 10; journal p. 764."
+        },
+        "dependencies": "Target imports Mathlib.LinearAlgebra.Matrix.ToLin, Mathlib.Basic.Real.Basic and Mathlib.Logic.Relation. All graph and matrix predicates in the target are defined directly.",
+        "domains": "Fin n for n≥1, Finset of ordered vertex pairs, all real square realization and obstruction matrices.",
+        "evidence": {
+          "audit_sha256": "f7ff84268387d1e33467a3b7673fcc70a77ce3b47eea9e72c343c662990c6b02",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2258d85e15c595af28cb11f26825fbf5bd53b97e60150641d00661f727d781f8"
+        },
+        "nonvacuity": "For every n≥1 the first-vertex-looped double path is strongly connected, has 2n−1 arcs and requires nSSP by Theorem 5.5 with m=1. Hence it allows nSSP.",
+        "preparer": "site-publication-cef2248e70e477dba7be5c21e027c0cec29a13fa",
+        "reviewer": "site-review-A34Xkz7q5Ni8H8EVJ0oA7SWYyuGSGJ6ikr2rSnBKTGU",
+        "source_sha256": "adde9b301291d9da6a3ce8499a15e22c1700b1acfa42e6dee3fb4e527a1f949e",
+        "target_digest": "3a0e4436a0ced896482d7fc9beab303ba07259f573e43021fdf9b88f96c1175d"
+      },
       "source": {
         "authors": [
           "Sara Koljančić",
@@ -35,7 +59,7 @@
         "revision": "cef2248e70e477dba7be5c21e027c0cec29a13fa",
         "sha256": "adde9b301291d9da6a3ce8499a15e22c1700b1acfa42e6dee3fb4e527a1f949e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3a0e4436a0ced896482d7fc9beab303ba07259f573e43021fdf9b88f96c1175d"
     }
   }
