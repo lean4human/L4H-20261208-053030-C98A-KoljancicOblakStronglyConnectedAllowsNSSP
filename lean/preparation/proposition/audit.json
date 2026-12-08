@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=1 the empty path witnesses reachability. A loop is permitted and the arc count is one for the attaining graph.",
+      "clause": "domain",
+      "conclusion": "The target covers precisely strongly connected digraphs at all positive orders.",
+      "definitions": "The finite set of ordered pairs on Fin n counts loops once and opposite arcs separately. StronglyConnected uses Relation.ReflTransGen of directed arc membership.",
+      "dependencies": "Mathlib Fin, Finset, Relation.ReflTransGen and natural arithmetic.",
+      "hypotheses": "Positive order and the directed reachability condition correspond to §1.3 and Problem 2.9.",
+      "nonvacuity": "Every positive n admits the bidirected consecutive path with its first vertex looped, including the one-vertex loop.",
+      "quantifiers": "Every positive natural order, with every finite graph at that order represented by relabeling vertices as Fin n.",
+      "scope_and_credit": "Koljančić and Oblak, arXiv:2604.21552v1 §1.3 and Problem 2.9, journal p. 764.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal entries follow the same rule, including absence or presence of loops.",
+      "clause": "exact-support",
+      "conclusion": "Each prescribed position is nonzero and each other position is zero.",
+      "definitions": "ExactSupport is the nonzero/support biconditional defining the paper's M(G).",
+      "dependencies": "Mathlib Matrix, ℝ, Finset membership.",
+      "hypotheses": "A is an unrestricted real square matrix with the given exact support.",
+      "nonvacuity": "Unit entries on arcs and zero elsewhere realize every support.",
+      "quantifiers": "All matrix entries indexed by ordered pairs of vertices.",
+      "scope_and_credit": "The support convention is §1 and §1.3 of the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal and all off-diagonal entries are included. The zero test matrix satisfies both equations.",
+      "clause": "nssp",
+      "conclusion": "The equations imply X is the zero matrix.",
+      "definitions": "Entrywise product zero is Hadamard annihilation. The matrix difference is precisely the transpose commutator.",
+      "dependencies": "Mathlib matrix multiplication, transpose, subtraction and zero.",
+      "hypotheses": "Both equations must hold for the same X.",
+      "nonvacuity": "The first-vertex-looped double path has nSSP for each positive order by Theorem 5.5 at m=1.",
+      "quantifiers": "For every unrestricted real test matrix X.",
+      "scope_and_credit": "Matches Definition 1.1 in both versions, with no trace or other auxiliary condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the single nonzero scalar realizes the loop and has nSSP.",
+      "clause": "allows",
+      "conclusion": "The graph allows nSSP as in Definition 1.3.",
+      "definitions": "AllowsNSSP combines ExactSupport with HasNSSP on the same matrix.",
+      "dependencies": "The two preceding target definitions and existential quantification.",
+      "hypotheses": "Exact support and nSSP both hold for the witness.",
+      "nonvacuity": "The endpoint-looped path provides a witness at every positive order.",
+      "quantifiers": "There exists one exact real realization with nSSP for each eligible support.",
+      "scope_and_credit": "The existential quantifier is the second question of Problem 2.9. The first question universally quantifies over exact realizations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n≥1 natural subtraction represents the integer 2n-1. In particular n=1 gives 1.",
+      "clause": "minimum",
+      "conclusion": "The minimum is exactly 2n-1 via both lower bound and attained equality.",
+      "definitions": "Cardinality of the finite arc set is its number of distinct directed arcs including loops.",
+      "dependencies": "The four target definitions and natural-valued Finset cardinality. No solution or upstream theorem is assumed by the target.",
+      "hypotheses": "Each bound graph and attaining graph is strongly connected and admits an exact real nSSP realization.",
+      "nonvacuity": "The endpoint-looped double path of Theorem 5.5 at m=1 has 2(n-1)+1 arcs. This establishes the feasible class is nonempty.",
+      "quantifiers": "For each positive n, all eligible arc sets satisfy the bound and some eligible arc set at the same n attains it.",
+      "scope_and_credit": "Problem 2.9 second question, preprint p. 10 and journal p. 764. Theorem 5.5 and Remark 2.10(1) credit the original authors for the upper construction. TrureTuring PR #25173 supplies the connected-support lower bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2258d85e15c595af28cb11f26825fbf5bd53b97e60150641d00661f727d781f8",
+  "repository": "lean4human/L4H-20261208-053030-C98A-KoljancicOblakStronglyConnectedAllowsNSSP",
+  "reviewer_operation": "site-review-A34Xkz7q5Ni8H8EVJ0oA7SWYyuGSGJ6ikr2rSnBKTGU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read Definition 1.1, Definition 1.3, §1.3, Remark 2.8, Problem 2.9, Remark 2.10 and Theorem 5.5 in the fixed arXiv v1 and journal article. The original question specifies exactly strong connectivity, allowing nSSP and minimum 2n−1 for directed graphs on n vertices. The frozen English and Chinese statements, and the frozen Lean file, retain all these conditions. The two clauses characterize the proposed minimum even when the possible arc sets are considered as a class. The original paper supplies the upper construction for arbitrary positive n. Remark 2.8 checks an adjacency matrix for each four-vertex candidate and the five-vertex computation concerns requiring nSSP; these are not needed as premises for the target. Problem 1.8 and Problem 2.9 first question concern requiring nSSP. Problem 1.6 and Question 5.11 concern loop patterns in double paths. The current catalog contains no additional equivalent target. The frozen target matches the submitted revision and SHA-256.",
+  "source_digest": "adde9b301291d9da6a3ce8499a15e22c1700b1acfa42e6dee3fb4e527a1f949e",
+  "target_id": "proposition"
+}
