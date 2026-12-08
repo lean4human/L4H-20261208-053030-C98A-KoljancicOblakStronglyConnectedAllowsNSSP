@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-053030-C98A-KoljancicOblakStronglyConnectedAllowsNSSP",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, consider the strongly connected directed graphs on $n$ vertices. The arcs form a set of ordered pairs of vertices. Loops are permitted and counted as arcs. Strong connectivity means that a directed path goes from each vertex to every other vertex.\n\nA real matrix $A=(a_{ij})$ realizes such a graph if $a_{ij}\\ne 0$ exactly when $i\\to j$ is an arc. Say that $A$ has the nonsymmetric strong spectral property (nSSP) if the only real matrix $X=(x_{ij})$ satisfying both\n$$a_{ij}x_{ij}=0\\quad\\text{for every }i,j,\\qquad AX^{\\mathsf T}=X^{\\mathsf T}A$$\nis $X=0$. The graph allows the nSSP if at least one real matrix realizing it has this property.\n\nIs the minimum arc count among these strongly connected graphs that allow the nSSP equal to $2n-1$ for every $n$? The assertion asks for the lower bound for every eligible graph and a graph attaining it at each order.",
+          "title": "Koljančić–Oblak Problem 2.9 (second question) on minimum arcs in strongly connected digraphs allowing the nonsymmetric strong spectral property",
+          "value": "The minimum determines how sparse a strongly connected nonzero pattern can be while admitting a real matrix with the nonsymmetric strong spectral property."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，考虑有 $n$ 个顶点的强连通有向图。弧集由有序顶点对组成，允许自环，每个自环计一条弧。强连通指从任一顶点都可沿有向路径到达任一顶点。\n\n如果实矩阵 $A=(a_{ij})$ 满足 $a_{ij}\\ne 0$ 当且仅当图中存在弧 $i\\to j$，就称 $A$ 实现该图。若同时满足\n$$a_{ij}x_{ij}=0\\quad\\text{对所有 }i,j,\\qquad AX^{\\mathsf T}=X^{\\mathsf T}A$$\n的实矩阵 $X=(x_{ij})$ 只有零矩阵，就说 $A$ 具有非对称强谱性质（nSSP）。如果至少有一个实现该图的实矩阵具有 nSSP，就说该图允许 nSSP。\n\n对每个 $n$，在允许 nSSP 的强连通有向图中，最少弧数是否等于 $2n-1$？该断言包含对所有符合条件的图的下界，并要求每个阶都有图达到这个下界。",
+          "title": "Koljančić–Oblak 问题 2.9 次问：允许非对称强谱性质的强连通有向图的最少弧数",
+          "value": "这一极值给出强连通非零模式仍能实现具有非对称强谱性质的实矩阵时所需的最少弧数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sara Koljančić",
+          "Polona Oblak"
+        ],
+        "locator": "§2, Problem 2.9, second question (allows), preprint p. 10. Definitions 1.1 and 1.3 and §1.3.",
+        "path": "README.md",
+        "prior_credit": "Koljančić and Oblak posed the question and supplied the endpoint-looped double path in Theorem 5.5 (m = 1) and Remark 2.10(1). TrureTuring's development in PR #25173 proves the connected-support lower bound for one exact real nSSP realization in KoljancicOblakMinimumArcs.nssp_arc_bound_of_connected at 6a75e45ffa17e072af804ba14016546336421869, and formalizes the authors' construction in endpoint_requires. The Lean4Human adapter applies the bound to strong connectivity and verifies attainment for the existential realization.",
+        "revision": "cef2248e70e477dba7be5c21e027c0cec29a13fa",
+        "sha256": "adde9b301291d9da6a3ce8499a15e22c1700b1acfa42e6dee3fb4e527a1f949e"
+      },
+      "state": "preparing",
+      "target_digest": "3a0e4436a0ced896482d7fc9beab303ba07259f573e43021fdf9b88f96c1175d"
+    }
+  }
 }
