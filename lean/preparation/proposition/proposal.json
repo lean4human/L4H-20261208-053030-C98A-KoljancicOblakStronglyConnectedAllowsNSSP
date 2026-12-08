@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, consider the strongly connected directed graphs on $n$ vertices. The arcs form a set of ordered pairs of vertices. Loops are permitted and counted as arcs. Strong connectivity means that a directed path goes from each vertex to every other vertex.",
+      "id": "domain",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A real matrix $A=(a_{ij})$ realizes such a graph if $a_{ij}\\ne 0$ exactly when $i\\to j$ is an arc.",
+      "id": "exact-support",
+      "lean_fragment": "∀ i j, A i j ≠ 0 ↔ (i, j) ∈ arcs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a_{ij}x_{ij}=0\\quad\\text{for every }i,j,\\qquad AX^{\\mathsf T}=X^{\\mathsf T}A$$\nis $X=0$.",
+      "id": "nssp",
+      "lean_fragment": "∀ X : Matrix (Fin n) (Fin n) ℝ,\n    (∀ i j, A i j * X i j = 0) →\n    A * X.transpose - X.transpose * A = 0 → X = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph allows the nSSP if at least one real matrix realizing it has this property.",
+      "id": "allows",
+      "lean_fragment": "∃ A : Matrix (Fin n) (Fin n) ℝ, ExactSupport arcs A ∧ HasNSSP A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the minimum arc count among these strongly connected graphs that allow the nSSP equal to $2n-1$ for every $n$? The assertion asks for the lower bound for every eligible graph and a graph attaining it at each order.",
+      "id": "minimum",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →\n    (∀ arcs : Finset (Fin n × Fin n),\n      KoljancicOblakAllows.StronglyConnected arcs →\n      KoljancicOblakAllows.AllowsNSSP arcs → 2 * n - 1 ≤ arcs.card) ∧\n    (∃ arcs : Finset (Fin n × Fin n),\n      KoljancicOblakAllows.StronglyConnected arcs ∧\n      KoljancicOblakAllows.AllowsNSSP arcs ∧ arcs.card = 2 * n - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cef2248e70e477dba7be5c21e027c0cec29a13fa",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the complete all-positive-order equality for the minimum, with a universal lower bound and an attaining exact real nSSP realization at the same order.",
+      "credit": "Sara Koljančić and Polona Oblak, Problem 2.9 (second question), arXiv:2604.21552v1 (2026), journal p. 764, DOI 10.13001/ela.2026.10523. Their Theorem 5.5 and Remark 2.10(1) supply the attaining graph. TrureTuring PR #25173 supplies the connected-support lower bound; fixed declaration nssp_arc_bound_of_connected at 6a75e45ffa17e072af804ba14016546336421869.",
+      "motivation": "Problem 2.9 asks how sparse a strongly connected directed support can be while allowing a real matrix with the nonsymmetric strong spectral property.",
+      "statement": "For each positive integer $n$, consider the strongly connected directed graphs on $n$ vertices. The arcs form a set of ordered pairs of vertices. Loops are permitted and counted as arcs. Strong connectivity means that a directed path goes from each vertex to every other vertex.\n\nA real matrix $A=(a_{ij})$ realizes such a graph if $a_{ij}\\ne 0$ exactly when $i\\to j$ is an arc. Say that $A$ has the nonsymmetric strong spectral property (nSSP) if the only real matrix $X=(x_{ij})$ satisfying both\n$$a_{ij}x_{ij}=0\\quad\\text{for every }i,j,\\qquad AX^{\\mathsf T}=X^{\\mathsf T}A$$\nis $X=0$. The graph allows the nSSP if at least one real matrix realizing it has this property.\n\nIs the minimum arc count among these strongly connected graphs that allow the nSSP equal to $2n-1$ for every $n$? The assertion asks for the lower bound for every eligible graph and a graph attaining it at each order.",
+      "title": "Koljančić–Oblak Problem 2.9 (second question) on minimum arcs in strongly connected digraphs allowing the nonsymmetric strong spectral property"
+    },
+    "zh": {
+      "contribution": "冻结命题完整表述每个正阶的最小值等式，同时要求普遍下界及同阶达到下界的图与实矩阵见证。",
+      "credit": "原题由 Sara Koljančić 和 Polona Oblak 在 2026 年提出，见 arXiv:2604.21552v1 问题 2.9 次问及期刊第 764 页。原作者定理 5.5 与注 2.10(1) 提供达到上界的图。TrureTuring PR #25173 提供连通支撑下界，固定版本 6a75e45ffa17e072af804ba14016546336421869。",
+      "motivation": "问题 2.9 次问研究允许实矩阵具有非对称强谱性质的强连通有向图所需的最少弧数。",
+      "statement": "对每个正整数 $n$，考虑有 $n$ 个顶点的强连通有向图。弧集由有序顶点对组成，允许自环，每个自环计一条弧。强连通指从任一顶点都可沿有向路径到达任一顶点。\n\n如果实矩阵 $A=(a_{ij})$ 满足 $a_{ij}\\ne 0$ 当且仅当图中存在弧 $i\\to j$，就称 $A$ 实现该图。若同时满足\n$$a_{ij}x_{ij}=0\\quad\\text{对所有 }i,j,\\qquad AX^{\\mathsf T}=X^{\\mathsf T}A$$\n的实矩阵 $X=(x_{ij})$ 只有零矩阵，就说 $A$ 具有非对称强谱性质（nSSP）。如果至少有一个实现该图的实矩阵具有 nSSP，就说该图允许 nSSP。\n\n对每个 $n$，在允许 nSSP 的强连通有向图中，最少弧数是否等于 $2n-1$？该断言包含对所有符合条件的图的下界，并要求每个阶都有图达到这个下界。",
+      "title": "Koljančić–Oblak 问题 2.9 次问：允许非对称强谱性质的强连通有向图的最少弧数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-053030-C98A-KoljancicOblakStronglyConnectedAllowsNSSP",
+  "review_scope": {
+    "boundary_cases": "n=1 is included and n=0 excluded. Paths of length zero are permitted. A loop counts once and the two orientations of an edge count twice.",
+    "correspondence": {
+      "conclusion": "Universal cardinality lower bound together with an attaining graph at each order.",
+      "correspondence": "Relabel the vertices by Fin n. The original directed graph is its finite arc set. Directed paths are reflexive-transitive reachability. The two nSSP equations match entrywise annihilation and the transpose commutator. Existential realization and both sharpness clauses are preserved.",
+      "definitions": "Definitions 1.1 and 1.3 and §1.3 match HasNSSP, AllowsNSSP, ExactSupport and StronglyConnected.",
+      "hypotheses": "Positive order, directed reachability, arbitrary directed arc set with possible loops, unrestricted real exact-support matrix.",
+      "reviewer": "site-review-A34Xkz7q5Ni8H8EVJ0oA7SWYyuGSGJ6ikr2rSnBKTGU",
+      "scope": "All positive orders and all strongly connected digraphs allowing nSSP, exactly the second question. The paper states the other universal-weight question separately.",
+      "source_statement": "Problem 2.9, second question: Is the minimum number of arcs in a strongly connected directed graph G on n vertices that allows the nSSP equal to 2n − 1? arXiv v1 p. 10; journal p. 764."
+    },
+    "dependencies": "Target imports Mathlib.LinearAlgebra.Matrix.ToLin, Mathlib.Basic.Real.Basic and Mathlib.Logic.Relation. All graph and matrix predicates in the target are defined directly.",
+    "domains": "Fin n for n≥1, Finset of ordered vertex pairs, all real square realization and obstruction matrices.",
+    "nonvacuity": "For every n≥1 the first-vertex-looped double path is strongly connected, has 2n−1 arcs and requires nSSP by Theorem 5.5 with m=1. Hence it allows nSSP.",
+    "preparer": "site-publication-cef2248e70e477dba7be5c21e027c0cec29a13fa",
+    "reviewer": "site-review-A34Xkz7q5Ni8H8EVJ0oA7SWYyuGSGJ6ikr2rSnBKTGU",
+    "source_sha256": "adde9b301291d9da6a3ce8499a15e22c1700b1acfa42e6dee3fb4e527a1f949e",
+    "target_digest": "3a0e4436a0ced896482d7fc9beab303ba07259f573e43021fdf9b88f96c1175d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sara Koljančić",
+      "Polona Oblak"
+    ],
+    "locator": "§2, Problem 2.9, second question (allows), preprint p. 10. Definitions 1.1 and 1.3 and §1.3.",
+    "path": "README.md",
+    "prior_credit": "Koljančić and Oblak posed the question and supplied the endpoint-looped double path in Theorem 5.5 (m = 1) and Remark 2.10(1). TrureTuring's development in PR #25173 proves the connected-support lower bound for one exact real nSSP realization in KoljancicOblakMinimumArcs.nssp_arc_bound_of_connected at 6a75e45ffa17e072af804ba14016546336421869, and formalizes the authors' construction in endpoint_requires. The Lean4Human adapter applies the bound to strong connectivity and verifies attainment for the existential realization.",
+    "revision": "cef2248e70e477dba7be5c21e027c0cec29a13fa",
+    "sha256": "adde9b301291d9da6a3ce8499a15e22c1700b1acfa42e6dee3fb4e527a1f949e"
+  },
+  "source_digest": "adde9b301291d9da6a3ce8499a15e22c1700b1acfa42e6dee3fb4e527a1f949e",
+  "sources": {
+    "README.md": {
+      "sha256": "adde9b301291d9da6a3ce8499a15e22c1700b1acfa42e6dee3fb4e527a1f949e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.ToLin\nimport Mathlib.Basic.Real.Basic\nimport Mathlib.Logic.Relation\n\n/-- A directed path, possibly empty, joins every ordered pair of vertices. -/\ndef KoljancicOblakAllows.StronglyConnected {n : ℕ} (arcs : Finset (Fin n × Fin n)) : Prop :=\n  ∀ i j, Relation.ReflTransGen (fun u v => (u, v) ∈ arcs) i j\n\n/-- The nonzero entries of the real matrix are precisely the arcs. -/\ndef KoljancicOblakAllows.ExactSupport {n : ℕ} (arcs : Finset (Fin n × Fin n))\n    (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  ∀ i j, A i j ≠ 0 ↔ (i, j) ∈ arcs\n\n/-- The nonsymmetric strong spectral property. -/\ndef KoljancicOblakAllows.HasNSSP {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  ∀ X : Matrix (Fin n) (Fin n) ℝ,\n    (∀ i j, A i j * X i j = 0) →\n    A * X.transpose - X.transpose * A = 0 → X = 0\n\n/-- Some real realization with exactly this support has the nSSP. -/\ndef KoljancicOblakAllows.AllowsNSSP {n : ℕ} (arcs : Finset (Fin n × Fin n)) : Prop :=\n  ∃ A : Matrix (Fin n) (Fin n) ℝ, ExactSupport arcs A ∧ HasNSSP A\n\n/-- Problem 2.9, second question, of arXiv:2604.21552v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (∀ arcs : Finset (Fin n × Fin n),\n      KoljancicOblakAllows.StronglyConnected arcs →\n      KoljancicOblakAllows.AllowsNSSP arcs → 2 * n - 1 ≤ arcs.card) ∧\n    (∃ arcs : Finset (Fin n × Fin n),\n      KoljancicOblakAllows.StronglyConnected arcs ∧\n      KoljancicOblakAllows.AllowsNSSP arcs ∧ arcs.card = 2 * n - 1)\n",
+    "state": "preparing",
+    "target_digest": "3a0e4436a0ced896482d7fc9beab303ba07259f573e43021fdf9b88f96c1175d"
+  },
+  "target_id": "proposition"
+}
